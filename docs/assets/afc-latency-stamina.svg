@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+  <title id="title">Latency and Stamina Guardrails</title>
+  <desc id="desc">A demo chart showing the 2-second tick, 500 millisecond target latency, 1-second hard timeout, fallback behavior, and stamina economy.</desc>
+  <rect width="1280" height="720" fill="#111827"/>
+  <g font-family="Inter, Arial, sans-serif">
+    <text x="72" y="72" fill="#f8fafc" font-size="34" font-weight="800">Latency + stamina guardrails</text>
+    <text x="72" y="108" fill="#cbd5e1" font-size="20">Keep model reasoning bounded, and make fatigue a real tactical resource.</text>
+    <g transform="translate(72 176)">
+      <rect width="1136" height="104" rx="8" fill="#1f2937" stroke="#334155"/>
+      <rect x="28" y="36" width="270" height="32" rx="4" fill="#22c55e"/>
+      <rect x="298" y="36" width="270" height="32" rx="4" fill="#f59e0b"/>
+      <rect x="568" y="36" width="540" height="32" rx="4" fill="#334155"/>
+      <line x1="298" y1="24" x2="298" y2="84" stroke="#f8fafc" stroke-width="3"/>
+      <line x1="568" y1="24" x2="568" y2="84" stroke="#f8fafc" stroke-width="3"/>
+      <text x="28" y="26" fill="#f8fafc" font-size="18" font-weight="700">0ms</text>
+      <text x="260" y="26" fill="#f8fafc" font-size="18" font-weight="700">500ms target</text>
+      <text x="532" y="26" fill="#f8fafc" font-size="18" font-weight="700">1s hard fallback</text>
+      <text x="1004" y="26" fill="#f8fafc" font-size="18" font-weight="700">2s tick</text>
+      <text x="46" y="96" fill="#bbf7d0" font-size="17">fast command</text>
+      <text x="342" y="96" fill="#fde68a" font-size="17">risky but accepted</text>
+      <text x="694" y="96" fill="#cbd5e1" font-size="17">engine continues; player falls back to hold/idle</text>
+    </g>
+    <g transform="translate(72 350)">
+      <rect width="344" height="214" rx="8" fill="#f8fafc"/>
+      <text x="24" y="42" fill="#111827" font-size="24" font-weight="800">High-cost actions</text>
+      <text x="24" y="82" fill="#334155" font-size="20">press, intercept, dribble, tackle</text>
+      <rect x="24" y="112" width="280" height="22" rx="4" fill="#fecaca"/>
+      <rect x="24" y="150" width="190" height="22" rx="4" fill="#f87171"/>
+      <text x="24" y="196" fill="#475569" font-size="18">Use only with cover and clear upside.</text>
+    </g>
+    <g transform="translate(468 350)">
+      <rect width="344" height="214" rx="8" fill="#f8fafc"/>
+      <text x="24" y="42" fill="#111827" font-size="24" font-weight="800">Recovery windows</text>
+      <text x="24" y="82" fill="#334155" font-size="20">hold, low-move support, safe pass</text>
+      <rect x="24" y="112" width="210" height="22" rx="4" fill="#bbf7d0"/>
+      <rect x="24" y="150" width="265" height="22" rx="4" fill="#22c55e"/>
+      <text x="24" y="196" fill="#475569" font-size="18">Reduced if under pressure.</text>
+    </g>
+    <g transform="translate(864 350)">
+      <rect width="344" height="214" rx="8" fill="#f8fafc"/>
+      <text x="24" y="42" fill="#111827" font-size="24" font-weight="800">Tired-player bias</text>
+      <text x="24" y="82" fill="#334155" font-size="20">prefer pass, mark, hold shape</text>
+      <rect x="24" y="112" width="146" height="22" rx="4" fill="#dbeafe"/>
+      <rect x="24" y="150" width="92" height="22" rx="4" fill="#60a5fa"/>
+      <text x="24" y="196" fill="#475569" font-size="18">Press only under immediate danger.</text>
+    </g>
+    <text x="72" y="652" fill="#cbd5e1" font-size="19">Goal resets preserve stamina; no artificial recovery after scoring or conceding.</text>
+  </g>
+</svg>

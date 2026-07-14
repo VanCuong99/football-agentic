@@ -1,0 +1,41 @@
+{
+  "player_id": "home-fwd1",
+  "team": "home",
+  "strategy": {
+    "press_radius": 16.0,
+    "shoot_distance": 24.0,
+    "shoot_score_threshold": 0.58,
+    "pass_score_threshold": 0.56,
+    "risk_tolerance": 0.34,
+    "defensive_line": 31.0,
+    "support_width": 14.0,
+    "counter_attack_bias": 0.62,
+    "match_duration_seconds": 180.0,
+    "protect_lead_after_seconds": 70.0,
+    "chase_after_seconds": 35.0,
+    "power_play_after_seconds": 115.0,
+    "power_play_goal_deficit": 1,
+    "late_tie_push_after_seconds": 150.0,
+    "fly_keeper_depth": 58.0,
+    "protect_lead_line_drop": 7.0,
+    "chase_line_push": 8.0
+  },
+  "game_state": {
+    "tick": 12,
+    "time_seconds": 24.0,
+    "score": { "home": 0, "away": 0 },
+    "ball": { "x": 73.0, "y": 34.0, "vx": 0.0, "vy": 0.0, "owner_player_id": "home-fwd1" },
+    "players": [
+      { "id": "home-gk", "team": "home", "role": "goalkeeper", "x": 8.0, "y": 34.0, "vx": 0.0, "vy": 0.0, "stamina": 1.0, "has_ball": false },
+      { "id": "home-def", "team": "home", "role": "defender", "x": 28.0, "y": 34.0, "vx": 0.0, "vy": 0.0, "stamina": 0.9, "has_ball": false },
+      { "id": "home-mid", "team": "home", "role": "midfielder", "x": 53.0, "y": 24.0, "vx": 0.0, "vy": 0.0, "stamina": 0.9, "has_ball": false },
+      { "id": "home-fwd1", "team": "home", "role": "striker", "x": 73.0, "y": 34.0, "vx": 0.0, "vy": 0.0, "stamina": 0.9, "has_ball": true },
+      { "id": "home-fwd2", "team": "home", "role": "striker", "x": 82.0, "y": 49.0, "vx": 0.0, "vy": 0.0, "stamina": 0.9, "has_ball": false },
+      { "id": "away-gk", "team": "away", "role": "goalkeeper", "x": 97.0, "y": 34.0, "vx": 0.0, "vy": 0.0, "stamina": 1.0, "has_ball": false },
+      { "id": "away-def", "team": "away", "role": "defender", "x": 78.0, "y": 34.0, "vx": 0.0, "vy": 0.0, "stamina": 0.9, "has_ball": false },
+      { "id": "away-mid", "team": "away", "role": "midfielder", "x": 58.0, "y": 44.0, "vx": 0.0, "vy": 0.0, "stamina": 0.9, "has_ball": false },
+      { "id": "away-fwd1", "team": "away", "role": "striker", "x": 38.0, "y": 34.0, "vx": 0.0, "vy": 0.0, "stamina": 0.9, "has_ball": false },
+      { "id": "away-fwd2", "team": "away", "role": "striker", "x": 24.0, "y": 19.0, "vx": 0.0, "vy": 0.0, "stamina": 0.9, "has_ball": false }
+    ]
+  }
+}

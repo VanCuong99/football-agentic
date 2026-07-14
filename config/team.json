@@ -1,0 +1,29 @@
+{
+  "team_name": "Saigon Strikers",
+  "strategy": {
+    "press_radius": 16.0,
+    "shoot_distance": 24.0,
+    "shoot_score_threshold": 0.58,
+    "pass_score_threshold": 0.56,
+    "risk_tolerance": 0.34,
+    "defensive_line": 31.0,
+    "support_width": 14.0,
+    "counter_attack_bias": 0.62,
+    "match_duration_seconds": 180.0,
+    "protect_lead_after_seconds": 70.0,
+    "chase_after_seconds": 35.0,
+    "power_play_after_seconds": 115.0,
+    "power_play_goal_deficit": 1,
+    "late_tie_push_after_seconds": 150.0,
+    "fly_keeper_depth": 58.0,
+    "protect_lead_line_drop": 7.0,
+    "chase_line_push": 8.0
+  },
+  "players": [
+    { "id": "home-gk", "role": "goalkeeper", "archetype": "sweeper_keeper", "inspiration": "Manuel Neuer / modern futsal goleiro", "shirt_number": 1 },
+    { "id": "home-def", "role": "defender", "archetype": "fixo_cover", "inspiration": "Franco Baresi / Paolo Maldini", "shirt_number": 2 },
+    { "id": "home-mid", "role": "midfielder", "archetype": "tempo_ala", "inspiration": "Xavi / Andres Iniesta", "shirt_number": 8 },
+    { "id": "home-fwd1", "role": "striker", "archetype": "inside_creator", "inspiration": "Lionel Messi / Johan Cruyff between the lines", "shirt_number": 10 },
+    { "id": "home-fwd2", "role": "striker", "archetype": "far_post_pivo", "inspiration": "Cristiano Ronaldo / Falcao futsal", "shirt_number": 9 }
+  ]
+}

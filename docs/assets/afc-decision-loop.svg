@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+  <title id="title">Agentic Football Cup Decision Loop</title>
+  <desc id="desc">A demo architecture diagram showing the 2-second game server tick, parallel AgentCore invocation, Strands Agents, Bedrock models, structured command validation, and match replay log.</desc>
+  <defs>
+    <filter id="shadow" x="-12%" y="-24%" width="124%" height="148%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#111827" flood-opacity="0.22"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="720" fill="#f7f9fb"/>
+  <text x="72" y="70" fill="#111827" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="800">Official-compatible match framework</text>
+  <text x="72" y="104" fill="#475569" font-family="Inter, Arial, sans-serif" font-size="20">One decision point every 2 seconds. Ten agents called in parallel. Slow or malformed output falls back to idle/hold.</text>
+  <g font-family="Inter, Arial, sans-serif" font-size="19">
+    <g transform="translate(72 178)" filter="url(#shadow)">
+      <rect width="240" height="134" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="24" y="38" fill="#0f172a" font-size="23" font-weight="800">Game server</text>
+      <text x="24" y="74" fill="#475569">Full state snapshot</text>
+      <text x="24" y="104" fill="#475569">ball, players, stamina</text>
+    </g>
+    <g transform="translate(394 140)" filter="url(#shadow)">
+      <rect width="280" height="210" rx="8" fill="#102a43"/>
+      <text x="24" y="38" fill="#ffffff" font-size="23" font-weight="800">AgentCore runtime</text>
+      <text x="24" y="76" fill="#c8e6ff">5 team endpoints</text>
+      <text x="24" y="108" fill="#c8e6ff">or player_id router</text>
+      <text x="24" y="150" fill="#f6c85f" font-weight="800">Parallel invoke</text>
+      <text x="24" y="180" fill="#c8e6ff">deadline enforced</text>
+    </g>
+    <g transform="translate(756 114)" filter="url(#shadow)">
+      <rect width="214" height="105" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="22" y="36" fill="#0f172a" font-size="21" font-weight="800">Strands Agent</text>
+      <text x="22" y="70" fill="#475569">system prompt</text>
+    </g>
+    <g transform="translate(756 264)" filter="url(#shadow)">
+      <rect width="214" height="105" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="22" y="36" fill="#0f172a" font-size="21" font-weight="800">Bedrock model</text>
+      <text x="22" y="70" fill="#475569">Nova / Claude</text>
+    </g>
+    <g transform="translate(1040 178)" filter="url(#shadow)">
+      <rect width="176" height="134" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="20" y="36" fill="#0f172a" font-size="21" font-weight="800">Pydantic</text>
+      <text x="20" y="70" fill="#475569">AgentCommand</text>
+      <text x="20" y="100" fill="#475569">schema-valid</text>
+    </g>
+    <path d="M312 245 L382 245" stroke="#334155" stroke-width="4" fill="none" marker-end="url(#arrow)"/>
+    <path d="M674 211 C710 194 724 171 748 166" stroke="#334155" stroke-width="4" fill="none" marker-end="url(#arrow)"/>
+    <path d="M674 279 C710 298 724 313 748 316" stroke="#334155" stroke-width="4" fill="none" marker-end="url(#arrow)"/>
+    <path d="M970 166 C1002 174 1015 194 1032 218" stroke="#334155" stroke-width="4" fill="none" marker-end="url(#arrow)"/>
+    <path d="M970 316 C1004 308 1018 287 1032 256" stroke="#334155" stroke-width="4" fill="none" marker-end="url(#arrow)"/>
+    <path d="M1128 312 C1110 450 964 548 684 548 C406 548 248 454 206 326" stroke="#334155" stroke-width="4" fill="none" marker-end="url(#arrow)" stroke-dasharray="12 10"/>
+  </g>
+  <g font-family="Inter, Arial, sans-serif">
+    <rect x="170" y="436" width="940" height="118" rx="8" fill="#eaf6ef" stroke="#b7dec5"/>
+    <text x="202" y="474" fill="#0f3f2c" font-size="24" font-weight="800">Returned command</text>
+    <text x="202" y="512" fill="#1f513c" font-size="20">pass, shoot, dribble, press, mark, intercept, tackle, clear, move, support, hold</text>
+    <text x="202" y="542" fill="#1f513c" font-size="18">Replay logs should retain command, rationale, latency, fallback reason, stamina, and active tactical plan.</text>
+  </g>
+  <g font-family="Inter, Arial, sans-serif" fill="#475569" font-size="18">
+    <text x="72" y="652">Demo frame for team review. The official starter kit may rename commands; keep the adapter layer thin so mapping is easy.</text>
+  </g>
+</svg>

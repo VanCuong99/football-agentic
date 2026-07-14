@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agentic Football Cup Team Review</title>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --panel: #ffffff;
+      --ink: #121826;
+      --muted: #526071;
+      --line: #d7dee8;
+      --green: #0f6f4f;
+      --blue: #1f5f99;
+      --red: #b42318;
+      --amber: #b45309;
+      --code: #0d1419;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.48;
+    }
+    a { color: var(--blue); }
+    .layout {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+      border-right: 1px solid var(--line);
+      background: #ffffff;
+      padding: 20px 16px;
+    }
+    nav h1 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      line-height: 1.18;
+      letter-spacing: 0;
+    }
+    nav p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    nav a {
+      display: block;
+      padding: 8px 10px;
+      color: #27364a;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    nav a:hover { background: #eef4f8; }
+    main { padding: 24px; }
+    section {
+      max-width: 1180px;
+      margin: 0 auto 18px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 20px;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 22px;
+      letter-spacing: 0;
+    }
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 16px;
+      letter-spacing: 0;
+    }
+    p { margin: 0 0 12px; color: var(--muted); }
+    ul, ol { margin: 8px 0 0 20px; padding: 0; color: var(--muted); }
+    li { margin: 6px 0; }
+    code {
+      background: #eef4f8;
+      border: 1px solid #dce6ee;
+      border-radius: 4px;
+      padding: 1px 5px;
+      color: #1d2b3a;
+    }
+    pre {
+      margin: 10px 0 0;
+      padding: 14px;
+      overflow: auto;
+      background: var(--code);
+      color: #e8f0f2;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 9px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #eef4f8;
+      color: #253244;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .hero {
+      display: grid;
+      gap: 14px;
+      background: #ffffff;
+    }
+    .hero h2 {
+      font-size: 30px;
+      line-height: 1.12;
+      margin-bottom: 4px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 10px;
+      background: #eef4f8;
+      color: #26364a;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .block {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      background: #fbfcfe;
+    }
+    .block h3 { margin-top: 0; }
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(130px, 1fr));
+      gap: 10px;
+      align-items: stretch;
+      margin-top: 10px;
+    }
+    .step {
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--green);
+      border-radius: 8px;
+      padding: 12px;
+      background: #fbfcfe;
+      min-height: 118px;
+    }
+    .step strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+    .notice {
+      border-left: 5px solid var(--amber);
+      background: #fff7ed;
+      border-radius: 8px;
+      padding: 12px 14px;
+      color: #65360c;
+      margin-top: 12px;
+    }
+    .ok {
+      border-left: 5px solid var(--green);
+      background: #ecfdf3;
+      border-radius: 8px;
+      padding: 12px 14px;
+      color: #064e3b;
+      margin-top: 12px;
+    }
+    .shot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+    figure { margin: 0; }
+    img {
+      display: block;
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    figcaption {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 6px;
+    }
+    @media (max-width: 1000px) {
+      .layout { display: block; }
+      nav { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+      main { padding: 14px; }
+      .grid, .grid.three, .flow, .shot-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <nav>
+      <h1>Agentic Football Cup Review</h1>
+      <p>Bản tổng kết kiến trúc, chiến thuật, cách xử lý và cách dùng repo hiện tại.</p>
+      <a href="#summary">Tổng Quan</a>
+      <a href="#architecture">Kiến Trúc</a>
+      <a href="#runtime">Runtime Flow</a>
+      <a href="#contract">Official Contract</a>
+      <a href="#restart">Restart Rule</a>
+      <a href="#strategy">Strategy</a>
+      <a href="#stamina">Stamina & Latency</a>
+      <a href="#deployment">Deploy</a>
+      <a href="#simulation">Simulation Demo</a>
+      <a href="#workflow">Team Workflow</a>
+      <a href="#files">File Map</a>
+      <a href="#risks">Rủi Ro Còn Lại</a>
+    </nav>
+
+    <main>
+      <section class="hero" id="summary">
+        <div>
+          <h2>Saigon Strikers: official-ready 5-agent football squad</h2>
+          <p>Repo này là bộ khung offline-first để build, test, replay và deploy 5 AI agents cho AWS Agentic Football Cup. Mục tiêu là giữ strategy chặt, latency thấp, stamina thật, command hợp lệ và contract gần với AWS sample-agent nhất có thể.</p>
+        </div>
+        <div class="chips">
+          <span class="chip">122 tests passed</span>
+          <span class="chip">0 invalid/fallback/timeout trong demo</span>
+          <span class="chip">Official roster GK/DEF/MID/FWD1/FWD2</span>
+          <span class="chip">AgentCore + Strands + Bedrock</span>
+          <span class="chip">Replay HTML có Play/Pause</span>
+        </div>
+        <div class="ok">
+          Trang review chính: <a href="team-review.html">docs/team-review.html</a>. Replay demo: <a href="replays/live-match-law8-seed-31.html">live-match-law8-seed-31.html</a>.
+        </div>
+      </section>
+
+      <section id="architecture">
+        <h2>Kiến Trúc Tổng Thể</h2>
+        <div class="flow">
+          <div class="step"><strong>Game Server</strong><span>Mỗi 2 giây gửi full game state cho 5 endpoint hoặc 5 player calls.</span></div>
+          <div class="step"><strong>AgentCore App</strong><span><code>agentcore_official_app</code> nhận payload AWS sample-agent.</span></div>
+          <div class="step"><strong>Official Adapter</strong><span>Parse <code>payload["prompt"]</code>, map tọa độ, resolve possession, ép player id.</span></div>
+          <div class="step"><strong>Agent Engine</strong><span>Heuristic local hoặc Strands Agent + BedrockModel cho workshop.</span></div>
+          <div class="step"><strong>Command Array</strong><span>Trả JSON array uppercase <code>commandType</code> đúng contract sample.</span></div>
+        </div>
+
+        <h3>Thành phần chính</h3>
+        <table>
+          <thead><tr><th>Layer</th><th>File</th><th>Nhiệm vụ</th></tr></thead>
+          <tbody>
+            <tr><td>Schema</td><td><code>src/agentic_football/schema.py</code></td><td>Pydantic models cho game state, player, ball, command, metrics.</td></tr>
+            <tr><td>Decision</td><td><code>src/agentic_football/agents.py</code></td><td>Heuristic agent, duel protocol, Plan A/B/C/D decision.</td></tr>
+            <tr><td>Tactics</td><td><code>src/agentic_football/tactics.py</code></td><td>Plan selection, pressure, pass score, shape target, compact prompt state.</td></tr>
+            <tr><td>Official adapter</td><td><code>src/agentic_football/official_adapter.py</code></td><td>AWS sample payload/command mapping, fallback, possession inference.</td></tr>
+            <tr><td>AgentCore wrapper</td><td><code>src/agentic_football/agentcore_official_app.py</code></td><td>Entrypoint dùng cho workshop payload.</td></tr>
+            <tr><td>Strands</td><td><code>src/agentic_football/strands_adapter.py</code></td><td>Optional Bedrock/Strands structured output, draft command, ép player id.</td></tr>
+            <tr><td>Simulator</td><td><code>src/agentic_football/simulator.py</code></td><td>Local 5v5 engine, stamina, latency, replay frame data.</td></tr>
+            <tr><td>Scaffold</td><td><code>src/agentic_football/official_scaffold.py</code></td><td>Generate 5 AgentCore folders và deploy script.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="runtime">
+        <h2>Runtime Flow Và Cách Xử Lý</h2>
+        <ol>
+          <li>Game server gọi endpoint với <code>payload["prompt"]</code> là JSON string chứa <code>teamId</code>, <code>myPlayers</code>, <code>gameState</code>.</li>
+          <li><code>parse_official_prompt</code> đọc payload. Nếu payload hỏng, adapter tạo state fallback để vẫn trả command hợp lệ.</li>
+          <li><code>official_state_to_game_state</code> đổi tọa độ official <code>x=-55..55</code>, <code>y=-35..35</code> về local <code>0..105/0..68</code>.</li>
+          <li>Possession được resolve bằng explicit team, invocation team, controlled player và proximity. Case duplicate <code>agentId_3</code> đã có test.</li>
+          <li>Agent trả về local <code>AgentCommand</code>. Nếu Strands/LLM trả sai hoặc thiếu <code>player_id</code>, system ép về player đang được gọi, giống parser AWS sample.</li>
+          <li><code>decide_with_timeout</code> bảo vệ latency. Slow/exception/invalid result vào fallback contextual.</li>
+          <li><code>agent_command_to_official</code> map local action sang uppercase official command và trả JSON array.</li>
+        </ol>
+        <div class="notice">
+          Wrapper local <code>agentcore_app.py</code> trả lowercase internal command. Không deploy wrapper này cho tournament trừ khi runner yêu cầu contract internal.
+        </div>
+      </section>
+
+      <section id="contract">
+        <h2>Official Contract Và Command Mapping</h2>
+        <div class="grid">
+          <div class="block">
+            <h3>Contract đang target</h3>
+            <ul>
+              <li>Player ids: <code>0=GK</code>, <code>1=DEF</code>, <code>2=MID</code>, <code>3=FWD1</code>, <code>4=FWD2</code>.</li>
+              <li>Response là JSON array, mỗi invocation trả 1 command cho player hiện tại.</li>
+              <li>Team 0 tấn công +x, Team 1 mirror.</li>
+              <li>Valid command set theo AWS sample: <code>MOVE_TO</code>, <code>PASS</code>, <code>SHOOT</code>, <code>SLIDE_TACKLE</code>, <code>PRESS_BALL</code>, <code>INTERCEPT</code>, <code>MARK</code>, <code>FOLLOW_PLAYER</code>, <code>GK_DISTRIBUTE</code>, <code>SET_STANCE</code>, <code>CLEAR_OVERRIDE</code>, <code>RESET</code>.</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h3>Fallback policy</h3>
+            <ul>
+              <li>Malformed payload: vẫn trả command official hợp lệ.</li>
+              <li>Ball carrier bị pressure cao: fallback clear thay vì hold.</li>
+              <li>Non-GK clear: map sang high-power <code>SHOOT</code> làm clearance surrogate.</li>
+              <li>GK clear/distribute: dùng <code>GK_DISTRIBUTE</code> khi phù hợp.</li>
+            </ul>
+          </div>
+        </div>
+
+        <table>
+          <thead><tr><th>Local action</th><th>Official command</th><th>Ghi chú</th></tr></thead>
+          <tbody>
+            <tr><td><code>move/support/dribble</code></td><td><code>MOVE_TO</code></td><td>Có <code>target_x</code>, <code>target_y</code>, <code>sprint</code>.</td></tr>
+            <tr><td><code>pass</code></td><td><code>PASS</code></td><td>Fallback target không bao giờ target chính mình.</td></tr>
+            <tr><td><code>shoot</code></td><td><code>SHOOT</code></td><td>Power được clamp và round.</td></tr>
+            <tr><td><code>press</code></td><td><code>PRESS_BALL</code></td><td>Maintained command, duration ngắn.</td></tr>
+            <tr><td><code>mark</code></td><td><code>MARK</code></td><td>Tight/loose theo power.</td></tr>
+            <tr><td><code>intercept</code></td><td><code>INTERCEPT</code></td><td>Aggressive theo risk.</td></tr>
+            <tr><td><code>tackle</code></td><td><code>SLIDE_TACKLE</code></td><td>Chỉ nên dùng khi có cover hoặc nguy hiểm cao.</td></tr>
+            <tr><td><code>clear</code></td><td><code>CLEAR_OVERRIDE</code> / <code>SHOOT</code></td><td>GK dùng clear/distribute; outfield dùng high-power shoot làm clearance surrogate.</td></tr>
+            <tr><td><code>hold</code></td><td><code>SET_STANCE</code></td><td>No-op có kiểm soát.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="restart">
+        <h2>Luật Kickoff Và Restart Sau Bàn Thắng</h2>
+        <p>Theo <a href="https://www.theifab.com/laws/latest/the-start-and-restart-of-play/">IFAB Law 8</a>, sau khi một đội ghi bàn thì đội bị thủng lưới đá giao bóng lại từ chấm giữa sân. Bóng đứng yên trên center mark; mọi cầu thủ trừ người giao bóng ở nửa sân của mình; đối thủ cách bóng ít nhất 9.15m cho tới khi bóng được đá và di chuyển rõ ràng.</p>
+        <div class="grid">
+          <div class="block">
+            <h3>Rule trong simulator</h3>
+            <ul>
+              <li>Kickoff ban đầu và restart sau bàn thắng dùng <code>play_mode="kickoff"</code>.</li>
+              <li>Sau bàn thắng, đội thủng lưới giao bóng từ <code>52.5,34.0</code>.</li>
+              <li>Goal replay frame giữ khoảnh khắc bóng qua vạch vôi trước khi state thật reset về kickoff.</li>
+              <li>Goal-line resolver phân biệt bóng vào trong miệng gôn với bóng ra ngoài cột để tránh goal kick/corner sai luật.</li>
+              <li>Score, tick/time và stamina được giữ lại; không có hồi stamina ảo.</li>
+              <li>Command cũ trong tick ghi bàn bị bỏ để không kéo lệch đội hình restart.</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h3>Khi kickoff pending</h3>
+            <ul>
+              <li>Command của cầu thủ khác trong tick kickoff bị bỏ qua để tránh can thiệp trước khi bóng live.</li>
+              <li><code>pass</code>, <code>shoot</code>, <code>clear</code> đưa bóng vào live play.</li>
+              <li><code>hold</code>, thiếu command, <code>dribble</code>, <code>move</code>, <code>support</code> hoặc action không hợp lệ được chuyển thành first pass để tránh câu giờ hoặc tự rê bóng trái luật từ center mark.</li>
+              <li>Agent chỉ nhận deep-copy snapshot, không mutate được state thật trước rule enforcement.</li>
+              <li>Goal kick, corner và throw-in có dead-ball setup riêng; non-taker command bị ignore cho tới khi taker đưa bóng live.</li>
+              <li>Wide shot được vẽ ra ngoài cột và dẫn tới goal kick, không còn nhìn giống cú sút vào khung thành.</li>
+              <li>Replay competitive có guard: bóng phải thoát center corridor, chạm hai đầu sân, có đủ dribble và shot.</li>
+              <li>Replay health check còn đo final-third entries, possession balance, turnover coverage, goal/restart events, full-time frame và large ball jumps.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="strategy">
+        <h2>Strategy Và Đội Hình</h2>
+        <table>
+          <thead><tr><th>Player</th><th>Archetype</th><th>Cảm hứng</th><th>Nhiệm vụ</th></tr></thead>
+          <tbody>
+            <tr><td><code>home-gk</code></td><td>sweeper_keeper</td><td>Manuel Neuer / futsal goleiro</td><td>Canh giữ khung thành, phát động nhanh, fly keeper chỉ khi Plan D an toàn.</td></tr>
+            <tr><td><code>home-def</code></td><td>fixo_cover</td><td>Baresi / Maldini</td><td>Rest defense, cover trung lộ, tackle có timing, first pass an toàn.</td></tr>
+            <tr><td><code>home-mid</code></td><td>tempo_ala</td><td>Xavi / Iniesta</td><td>Outlet, tam giác, switch tempo, cover half-space sau turnover.</td></tr>
+            <tr><td><code>home-fwd1</code></td><td>inside_creator</td><td>Messi / Cruyff</td><td>Nhận bóng giữa line, combine nhanh, tạo shot trung lộ khi có cover.</td></tr>
+            <tr><td><code>home-fwd2</code></td><td>far_post_pivo</td><td>Cristiano Ronaldo / Falcao futsal</td><td>Pin defender, layoff, attack far post, finish rebound.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="grid">
+          <div class="block"><h3>Plan A CONTROL</h3><p>Trạng thái mặc định. Giữ tam giác, có 1 rest defender, tempo outlet, inside creator và pivo. Shot chỉ khi lane/pressure tốt.</p></div>
+          <div class="block"><h3>Plan B CHASE_GOAL</h3><p>Khi bị dẫn sau opening phase. Press cao hơn, push line, counterpress có cover, forward action sớm hơn.</p></div>
+          <div class="block"><h3>Plan C PROTECT_LEAD</h3><p>Khi đang dẫn. Compact block, fixo + mid/creator goal-side, recycle an toàn, giảm shot chất lượng thấp.</p></div>
+          <div class="block"><h3>Plan D POWER_PLAY</h3><p>Late trailing. Goalkeeper làm fly keeper qua halfway, chỉ bật khi possession advanced, secure và stamina đủ.</p></div>
+        </div>
+
+        <h3>Duel / 50-50 protocol</h3>
+        <ul>
+          <li>Double pressure: release hoặc clear, không dribble vào bẫy.</li>
+          <li>Không phải primary presser: mark receiver, block lane hoặc cover.</li>
+          <li>Không có cover sau lưng: contain/press thay vì tackle, trừ khi own-goal danger rất cao.</li>
+          <li>Stamina thấp: giảm power, tránh high-speed duel nếu không phải tình huống sút/breakthrough.</li>
+        </ul>
+      </section>
+
+      <section id="stamina">
+        <h2>Stamina Và Latency Guardrails</h2>
+        <div class="grid">
+          <div class="block">
+            <h3>Stamina thật, không ảo</h3>
+            <ul>
+              <li>Stamina là thuộc tính cá nhân từng cầu thủ trong <code>PlayerState</code>, không phải pool chung của team.</li>
+              <li>Team avg/min chỉ là aggregate để xem health và plan context.</li>
+              <li>Plan switching dùng readiness của các vai trò chính, không dùng average team như rào cứng.</li>
+              <li>Movement tốn stamina theo distance và intensity.</li>
+              <li><code>press</code>, <code>intercept</code>, <code>dribble</code>, <code>tackle</code> tốn nhiều hơn shape movement.</li>
+              <li><code>hold</code>, low-move support và low-pressure pass có thể hồi ít stamina.</li>
+              <li>Recovery bị giảm dưới pressure để tránh fake rest.</li>
+              <li>Goal reset không reset stamina, score hoặc tick/time.</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h3>Latency</h3>
+            <ul>
+              <li>Target p95 decision: dưới 500ms.</li>
+              <li>Hard fallback mặc định: <code>AFC_INVOCATION_TIMEOUT_SECONDS=1.0</code>.</li>
+              <li>Tick latency tính theo agent chậm nhất vì 10 agents chạy song song.</li>
+              <li>Timeout fallback được track riêng với malformed command.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="deployment">
+        <h2>Cách Chạy Và Deploy</h2>
+        <div class="grid">
+          <div class="block">
+            <h3>Local baseline</h3>
+            <pre>python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e ".[dev]"
+afc simulate --ticks 90 --seed 7
+afc benchmark --ticks 120
+afc replay --ticks 90 --seed 31 --kickoff away --strategy config/team.json --output docs/replays/live-match-law8-seed-31.html</pre>
+          </div>
+          <div class="block">
+            <h3>Official adapter smoke</h3>
+            <pre>python -m pip install -e ".[aws,dev]"
+export AFC_AGENT_ENGINE=heuristic
+export AWS_REGION=&lt;workshop-region&gt;
+afc-agentcore-official</pre>
+          </div>
+          <div class="block">
+            <h3>Switch sang Strands/Bedrock</h3>
+            <pre>export AFC_AGENT_ENGINE=strands
+export AFC_BEDROCK_MODEL_ID=amazon.nova-micro-v1:0
+export AFC_INVOCATION_TIMEOUT_SECONDS=1.0
+afc-agentcore-official</pre>
+          </div>
+          <div class="block">
+            <h3>5 endpoint scaffold</h3>
+            <pre>afc scaffold-official --output build/official-agentcore
+cd build/official-agentcore
+AWS_DEFAULT_REGION=&lt;workshop-region&gt; ./deploy-all.sh</pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="simulation">
+        <h2>Simulation Demo Để Review</h2>
+        <p>Replay HTML có timeline, Play/Pause, tick slider, command table, event panel, ball trail, stamina, action distribution, health checks và raw frame data.</p>
+        <div class="chips">
+          <span class="chip">Payload seed 31</span>
+          <span class="chip">Home 1 - 2 Away</span>
+          <span class="chip">Shots 5 - 4</span>
+          <span class="chip">900 decisions</span>
+          <span class="chip">0 invalid</span>
+          <span class="chip">0 fallback</span>
+          <span class="chip">0 timeout</span>
+          <span class="chip">p95 0.214ms</span>
+          <span class="chip">center corridor 0.489</span>
+          <span class="chip">20 major events</span>
+        </div>
+        <div class="ok">
+          Mở <a href="replays/live-match-law8-seed-31.html">live-match-law8-seed-31.html</a> để xem artifact hiện tại với full-time frame, timeline và command resolutions.
+        </div>
+      </section>
+
+      <section id="workflow">
+        <h2>Workflow Cho Team Review Và Cập Nhật</h2>
+        <ol>
+          <li>Mở <a href="team-review.html">team-review.html</a> để nắm kiến trúc và strategy.</li>
+          <li>Mở live replay seed 31 để xem agent trả command từng tick.</li>
+          <li>Chạy <code>afc simulate --ticks 90 --seed &lt;n&gt;</code> với seed mới trước khi sửa strategy.</li>
+          <li>Sửa 1-2 knob trong <code>config/team.json</code>, không sửa tất cả cùng lúc.</li>
+          <li>Chạy <code>afc benchmark --ticks 120 --matches 5</code> để so sánh invalid/fallback/latency/stamina.</li>
+          <li>Nếu chuyển sang LLM, bắt đầu với model nhỏ/nhanh, giữ compact state ngắn, ưu tiên p95 latency trước khi tối ưu tactic.</li>
+          <li>Trước khi deploy: chạy compile, pytest, official smoke và scaffold smoke.</li>
+        </ol>
+      </section>
+
+      <section id="files">
+        <h2>File Map Cần Biết</h2>
+        <table>
+          <thead><tr><th>File</th><th>Use</th></tr></thead>
+          <tbody>
+            <tr><td><code>docs/team-review.md</code></td><td>Bản markdown của trang này.</td></tr>
+            <tr><td><code>agent.md</code></td><td>Hướng dẫn cho coding agent/dev khi làm tiếp repo.</td></tr>
+            <tr><td><code>docs/strategy-viewer.html</code></td><td>Prompt pack và strategy viewer chi tiết.</td></tr>
+            <tr><td><code>docs/verification.md</code></td><td>Kết quả test, smoke và review loop mới nhất.</td></tr>
+            <tr><td><code>docs/workshop-runbook.md</code></td><td>Kế hoạch event day.</td></tr>
+            <tr><td><code>docs/official-compatibility.md</code></td><td>Contract AWS sample và adapter mapping.</td></tr>
+            <tr><td><code>config/team.json</code></td><td>Strategy knobs, roster và archetype đang deploy.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="risks">
+        <h2>Rủi Ro Còn Lại Và Điểm Cần Confirm</h2>
+        <ul>
+          <li>Public docs và AWS sample có khác biệt command surface. Hiện repo target AWS sample <code>commandType</code> array. Cần confirm starter kit tại workshop.</li>
+          <li>Physics/stamina chính thức của tournament có thể khác local simulator. Local tuning chỉ là baseline.</li>
+          <li>Endpoint registration có thể yêu cầu 1 router endpoint hoặc 5 endpoint riêng. Repo đã có cả official adapter và scaffold 5 folders.</li>
+          <li>Model/region được cấp trong AWS account cần confirm trước khi đổi <code>AFC_AGENT_ENGINE=strands</code>.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

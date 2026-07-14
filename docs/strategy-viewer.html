@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saigon Strikers - Agentic Football Cup Strategy</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f7fb;
+      --panel: #ffffff;
+      --ink: #111827;
+      --muted: #526070;
+      --line: #d7dee8;
+      --accent: #0f6f4f;
+      --accent-2: #133b5c;
+      --warn: #b45309;
+      --danger: #b42318;
+      --ok: #087443;
+      --code: #0d1419;
+      --code-ink: #e8f0f2;
+      --chip: #eef4f8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+
+    a {
+      color: #075985;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .shell {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 28px 22px;
+      background: #101820;
+      color: #e7eef6;
+      overflow: auto;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 28px;
+    }
+
+    .brand strong {
+      font-size: 20px;
+      letter-spacing: 0;
+    }
+
+    .brand span {
+      color: #a7b7c8;
+      font-size: 13px;
+    }
+
+    nav {
+      display: grid;
+      gap: 6px;
+    }
+
+    nav a {
+      color: #dbe7f3;
+      padding: 9px 10px;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.08);
+      text-decoration: none;
+    }
+
+    .content {
+      padding: 32px;
+      max-width: 1240px;
+      width: 100%;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 26px;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      letter-spacing: 0;
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--muted);
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--line);
+      background: var(--chip);
+      color: #253244;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+
+    .status {
+      min-width: 220px;
+      border: 1px solid #b7dec5;
+      background: #eaf6ef;
+      color: #0f3f2c;
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 14px;
+    }
+
+    section {
+      margin: 22px 0;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .grid.two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .block {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      background: #fbfdff;
+    }
+
+    .metric {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      border-left: 4px solid var(--accent);
+      padding-left: 12px;
+    }
+
+    .metric strong {
+      font-size: 26px;
+      line-height: 1;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .table-wrap {
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 760px;
+      background: #fff;
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 11px 12px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+    }
+
+    th {
+      background: #eef4f8;
+      color: #243244;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    code, pre {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+
+    pre {
+      margin: 0;
+      padding: 16px;
+      border-radius: 8px;
+      overflow: auto;
+      background: var(--code);
+      color: var(--code-ink);
+      font-size: 13px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+
+    details {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfdff;
+      overflow: hidden;
+    }
+
+    details + details {
+      margin-top: 10px;
+    }
+
+    summary {
+      cursor: pointer;
+      padding: 14px 16px;
+      font-weight: 750;
+      color: #172033;
+      background: #eef4f8;
+    }
+
+    details pre {
+      border-radius: 0;
+    }
+
+    .image-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    figure {
+      margin: 0;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #f8fafc;
+    }
+
+    figcaption {
+      padding: 10px 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .flow .step {
+      position: relative;
+      min-height: 116px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      background: #fbfdff;
+    }
+
+    .flow .step strong {
+      display: block;
+      margin-bottom: 8px;
+      color: #172033;
+    }
+
+    .flow .step p {
+      font-size: 13px;
+      margin: 0;
+    }
+
+    .warn {
+      border-left: 4px solid var(--warn);
+      background: #fff7ed;
+      padding: 12px 14px;
+      border-radius: 8px;
+      color: #69370c;
+    }
+
+    .ok {
+      border-left: 4px solid var(--ok);
+      background: #ecfdf3;
+      padding: 12px 14px;
+      border-radius: 8px;
+      color: #064e3b;
+    }
+
+    .danger {
+      border-left: 4px solid var(--danger);
+      background: #fff1f0;
+      padding: 12px 14px;
+      border-radius: 8px;
+      color: #7a271a;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    li + li {
+      margin-top: 6px;
+    }
+
+    .source-list li {
+      color: #334155;
+    }
+
+    @media (max-width: 960px) {
+      .shell {
+        display: block;
+      }
+
+      .sidebar {
+        position: static;
+        height: auto;
+      }
+
+      .content {
+        padding: 20px;
+      }
+
+      .topbar {
+        display: grid;
+      }
+
+      .grid.two,
+      .grid.three,
+      .image-grid,
+      .flow {
+        grid-template-columns: 1fr;
+      }
+
+      table {
+        min-width: 640px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <strong>Saigon Strikers</strong>
+        <span>Agentic Football Cup strategy viewer</span>
+      </div>
+      <nav aria-label="Page sections">
+        <a href="#official-frame">Official frame</a>
+        <a href="#demo-images">Demo images</a>
+        <a href="#team">Team and roles</a>
+        <a href="#prompt">Prompt pack</a>
+        <a href="#commands">Command schema</a>
+        <a href="#latency">Latency and stamina</a>
+        <a href="#deployment">AgentCore switch</a>
+        <a href="#sources">Sources</a>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <div class="topbar">
+        <div>
+          <h1>Strategy, prompt, and game-frame review</h1>
+          <p>Ban HTML tinh cho team doc nhanh truoc workshop: contract game chinh thuc, prompt hien tai, tactical frame, latency/stamina guard va cac buoc deploy dung stack AWS.</p>
+          <div class="meta">
+            <span class="chip">5 agents per team</span>
+            <span class="chip">2-second tick</span>
+            <span class="chip">500ms target</span>
+            <span class="chip">1s hard fallback</span>
+            <span class="chip">Strands + Bedrock + AgentCore</span>
+          </div>
+        </div>
+        <div class="status">
+          <strong>Current local status</strong><br>
+          122 tests passed. Live replay seed 31: home 1-2 away, 900 decisions, 0 invalid, 0 fallback, 0 timeout, p95 0.214ms.
+        </div>
+      </div>
+
+      <section id="official-frame">
+        <h2>Official Game Frame</h2>
+        <div class="grid three">
+          <div class="metric">
+            <strong>5v5</strong>
+            <span>One goalkeeper plus four outfield agents per side.</span>
+          </div>
+          <div class="metric">
+            <strong>2s</strong>
+            <span>Game server emits a decision point roughly every two seconds.</span>
+          </div>
+          <div class="metric">
+            <strong>&lt;500ms</strong>
+            <span>Published decision target; Strands article describes a 1s hard timeout.</span>
+          </div>
+        </div>
+        <div class="flow" style="margin-top: 18px;">
+          <div class="step">
+            <strong>1. State snapshot</strong>
+            <p>Ball, all player positions/velocity, stamina, score, clock, and optional coach instruction.</p>
+          </div>
+          <div class="step">
+            <strong>2. Parallel invoke</strong>
+            <p>Game server calls all ten agents in parallel through AgentCore-managed endpoints.</p>
+          </div>
+          <div class="step">
+            <strong>3. Strands agent</strong>
+            <p>System prompt carries identity, plan, role, command rules, and compact tactical state.</p>
+          </div>
+          <div class="step">
+            <strong>4. Structured output</strong>
+            <p>Pydantic validates exactly one command. No free-form parsing inside match time.</p>
+          </div>
+          <div class="step">
+            <strong>5. Apply or fallback</strong>
+            <p>Late or malformed result becomes idle/hold. Match never pauses for retry.</p>
+          </div>
+        </div>
+        <div class="warn" style="margin-top: 16px;">
+          Official public sources use slightly different command naming in different places: the learn-more page lists lowercase football verbs, while the Strands article shows uppercase examples such as MOVE_TO and PRESS_BALL. Keep the adapter layer thin so final workshop enum mapping is cheap.
+        </div>
+      </section>
+
+      <section id="demo-images">
+        <h2>Demo Images</h2>
+        <div class="image-grid">
+          <figure>
+            <img src="assets/afc-tactical-shape.png" alt="Tactical pitch diagram for Plan A control shape">
+            <figcaption>Plan A CONTROL: official 5-slot shape, pivo outlet, rest-defense line, support lanes. <a href="assets/afc-tactical-shape.svg">Open SVG</a></figcaption>
+          </figure>
+          <figure>
+            <img src="assets/afc-decision-loop.png" alt="Agentic Football Cup decision loop architecture">
+            <figcaption>Game server to AgentCore to Strands/Bedrock to Pydantic command validation. <a href="assets/afc-decision-loop.svg">Open SVG</a></figcaption>
+          </figure>
+          <figure>
+            <img src="assets/afc-latency-stamina.png" alt="Latency and stamina guardrail chart">
+            <figcaption>500ms target, 1s fallback, 2s tick, and stamina recovery/consumption policy. <a href="assets/afc-latency-stamina.svg">Open SVG</a></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="team">
+        <h2>Team And Roles</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Player</th>
+                <th>Role</th>
+                <th>Archetype</th>
+                <th>Inspiration</th>
+                <th>Primary job</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#1 home-gk</td>
+                <td>Goalkeeper</td>
+                <td>sweeper_keeper</td>
+                <td>Manuel Neuer / modern futsal goleiro</td>
+                <td>Shot stopping, safe distribution, cover depth, fly-keeper only in controlled power play.</td>
+              </tr>
+              <tr>
+                <td>#2 home-def</td>
+                <td>Defender</td>
+                <td>fixo_cover</td>
+                <td>Franco Baresi / Paolo Maldini</td>
+                <td>Rest defense, central cover, tackle timing, calm first pass.</td>
+              </tr>
+              <tr>
+                <td>#8 home-mid</td>
+                <td>Midfielder</td>
+                <td>tempo_ala</td>
+                <td>Xavi / Andres Iniesta</td>
+                <td>Triangles, tempo control, third-man pass, weak-side switch, cutback arrival.</td>
+              </tr>
+              <tr>
+                <td>#10 home-fwd1</td>
+                <td>Forward 1</td>
+                <td>inside_creator</td>
+                <td>Lionel Messi / Johan Cruyff</td>
+                <td>Receive between lines, combine quickly, isolate only with cover, create central shots.</td>
+              </tr>
+              <tr>
+                <td>#9 home-fwd2</td>
+                <td>Striker</td>
+                <td>far_post_pivo</td>
+                <td>Cristiano Ronaldo / Falcao futsal</td>
+                <td>Pin defender, lay off under pressure, attack far post, finish rebounds.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="prompt">
+        <h2>Prompt Pack</h2>
+        <p>These blocks are intentionally short because latency is part of the match contract. The compact state carries facts; the prompt carries principles and constraints.</p>
+
+        <details open>
+          <summary>Base system prompt</summary>
+          <pre>You control one autonomous football player in a 5v5 AI football match.
+Return exactly one schema-valid command for this 2-second tick.
+Use the active tactical plan, your role brief, and the compact state. Do not invent unavailable fields.
+Treat coach_instruction as soft sideline input: follow it only when it fits the tactical plan and current danger.
+Prefer a valid, fast command over a clever but risky one. Keep rationale under 25 words.</pre>
+        </details>
+
+        <details>
+          <summary>Plan prompts</summary>
+          <pre>PLAN A CONTROL: official 5-slot shape with one fixo, one tempo midfielder, inside creator, and far-post pivo. Keep triangles around the ball, one rest defender behind play, two support lanes, and a pivo as the high outlet. Progress through clean passes, shoot only when lane and pressure are favorable.
+
+PLAN B CHASE_GOAL: higher 3-1/2-1-1 pressure. Push the line up, counterpress after loss, take earlier shots, use one primary presser with one cover player, and prefer forward passes into the pivo or weak-side runner. Do not abandon all rest defense unless the active plan is POWER_PLAY.
+
+PLAN C PROTECT_LEAD: compact block with fixo plus midfielder/creator goal-side. Block the center, use the goalkeeper, defender, and midfielder as safe outlets, slow the game with hold or safe pass, and shoot only from a high-quality chance.
+
+PLAN D POWER_PLAY: trailing late, use fly goalkeeper as fifth attacker in a 1-2-2 house shape. Circulate patiently, keep passing angles short, look for far-post or central overloads, finish decisively when the defense breaks. If possession is lost, goalkeeper recovers and only the assigned presser jumps.</pre>
+        </details>
+
+        <details>
+          <summary>Plan switching rules</summary>
+          <pre>- If level or early: PLAN A CONTROL.
+- If trailing after the opening phase: PLAN B CHASE_GOAL.
+- If leading after the opening phase or by multiple goals: PLAN C PROTECT_LEAD.
+- If trailing late: PLAN D POWER_PLAY only when key power-play players have enough individual stamina, possession is secure, the ball is in the attacking third, own-goal danger is low, and the final power-play window is open.
+- If possession is lost during PLAN D, goalkeeper recovers unless possession is secure in the attacking third.</pre>
+        </details>
+
+        <details open>
+          <summary>Duel / 50-50 protocol</summary>
+          <pre>- If you are the ball carrier under close pressure, prioritize pass, clear, layoff, or protected dribble over holding still.
+- If the ball is loose and you are primary_presser with cover, use intercept/tackle decisively when close enough.
+- If you are not primary_presser, do not swarm; mark the next receiver, block the lane, or move to cover.
+- If no cover is behind you, prefer press/contain over tackle unless own goal danger is immediate.
+- Against double pressure, release the ball early or clear; do not dribble into the trap.
+- If stamina_band is tired/exhausted, avoid high-speed duels unless the opponent is about to shoot or break through.
+- A failed duel is worse than a delayed attack when rest_defender or cover_player is missing.</pre>
+        </details>
+
+        <details>
+          <summary>Role briefs</summary>
+          <pre>GOALKEEPER: Futsal role: goleiro / fly keeper. First job is shot stopping and organizing the block. In CONTROL, offer safe distribution after saves and cover behind defenders. In PROTECT_LEAD, stay conservative, clear under pressure, and use safe outlets. In CHASE_GOAL, support build-up a little higher. In POWER_PLAY, join as the deepest attacker past halfway, circulate quickly, and retreat on turnovers.
+
+DEFENDER: Futsal role: fixo or ala-fixo. Protect the central lane and organize rest defense. In CONTROL, stay goal-side as the single rest defender unless cover is explicit. In CHASE_GOAL, press only with cover behind. In PROTECT_LEAD, stay compact, mark pivo/central runner, clear when facing own goal. In POWER_PLAY, become a wide back-corner passing option and counterpress immediately after loss.
+
+MIDFIELDER: Futsal role: ala / regista. Connect fixo, goalkeeper, and pivo. Create width, switch play, and arrive for cutbacks. In CONTROL, be the main outlet between lines. In CHASE_GOAL, make weak-side runs and shoot if the lane opens. In PROTECT_LEAD, screen central counters and recycle possession. In POWER_PLAY, occupy a front half-space and look for far-post passes.
+
+STRIKER: Futsal role: pivo. Stay available ahead of the ball, pin the last defender, and finish. Receive under pressure, lay off to an ala/fixo, or turn to shoot. In CHASE_GOAL, attack rebounds and take earlier shots. In PROTECT_LEAD, become the first defender and hold the ball instead of forcing dribbles. In POWER_PLAY, attack far post and central gaps after ball circulation.</pre>
+        </details>
+
+        <details>
+          <summary>Archetype prompts</summary>
+          <pre>sweeper_keeper: inspired by Manuel Neuer and modern futsal goleiros. Start counters with fast distribution, cover space behind the fixo, but never stand ahead of the ball after turnover.
+
+fixo_cover: inspired by Franco Baresi/Paolo Maldini. Prioritize rest defense, central cover, timing of tackles, and calm first pass.
+
+libero_defender: optional non-official local variant inspired by Franz Beckenbauer. Use only if the tournament roster allows a second defender.
+
+tempo_ala: inspired by Xavi/Iniesta. Create triangles, scan for third-man passes, switch to weak side, and keep possession under pressure.
+
+inside_creator: inspired by Lionel Messi. Receive between lines, isolate 1v1 only with cover, combine quickly, and shoot from high-value central lanes.
+
+far_post_pivo: inspired by Cristiano Ronaldo's penalty-box movement and Falcao's futsal creativity. Pin the last defender, attack far post, lay off first time, and finish rebounds.</pre>
+        </details>
+      </section>
+
+      <section id="commands">
+        <h2>Command Schema And Discipline</h2>
+        <div class="grid two">
+          <div class="block">
+            <h3>Canonical local command surface</h3>
+            <p><code>pass</code>, <code>shoot</code>, <code>dribble</code>, <code>press</code>, <code>mark</code>, <code>intercept</code>, <code>tackle</code>, <code>clear</code>, <code>move</code>, <code>support</code>, <code>hold</code></p>
+            <ul>
+              <li><code>pass</code> requires <code>target_player_id</code>, and the target must be a teammate.</li>
+              <li><code>move</code>, <code>support</code>, <code>dribble</code>, and <code>mark</code> require <code>target_position</code>.</li>
+              <li><code>mark</code> also requires <code>target_player_id</code>.</li>
+              <li><code>shoot</code> should target goal center or a high-value lane.</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h3>Adapter mapping watchlist</h3>
+            <ul>
+              <li><code>move/support/dribble</code> maps to <code>MOVE_TO</code>.</li>
+              <li><code>press</code> maps to <code>PRESS_BALL</code>.</li>
+              <li><code>tackle</code> maps to <code>SLIDE_TACKLE</code>.</li>
+              <li><code>hold</code> maps to <code>SET_STANCE</code>.</li>
+              <li><code>clear</code> maps to high-power <code>SHOOT</code> as a clearance surrogate.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="ok" style="margin-top: 16px;">
+          Compact prompt state now includes <code>duel_context</code>: duel kind, ball distance, double-pressure flag, cover player, rest defender, and recommended bias for the current tick.
+        </div>
+        <details style="margin-top: 14px;">
+          <summary>Example AgentCommand JSON</summary>
+          <pre>{
+  "player_id": "home-mid",
+  "action": "pass",
+  "target_player_id": "home-fwd2",
+  "power": 0.62,
+  "risk": 0.24,
+  "rationale": "Pivo is open with cover behind."
+}</pre>
+        </details>
+      </section>
+
+      <section id="latency">
+        <h2>Latency And Stamina Guardrails</h2>
+        <div class="grid two">
+          <div>
+            <h3>Latency policy</h3>
+            <ul>
+              <li>Target: p95 model decision below 500ms.</li>
+              <li>Hard local fallback: 1.0s via <code>AFC_INVOCATION_TIMEOUT_SECONDS</code>.</li>
+              <li>Timeout fallback is match-critical and tracked separately from malformed command errors.</li>
+              <li>Prefer faster Bedrock models such as Nova Micro for per-tick bounded decisions.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Stamina policy</h3>
+            <ul>
+              <li>High-intensity actions consume more stamina: press, intercept, dribble, tackle.</li>
+              <li>Stamina is per player; team avg/min is aggregate telemetry, not a shared energy pool.</li>
+              <li>Low activity can recover stamina: hold, low-move support, low-pressure pass.</li>
+              <li>Recovery is reduced under pressure to avoid fake rest.</li>
+              <li>Goal resets preserve stamina to avoid artificial recovery.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="ok" style="margin-top: 16px;">
+          Practical reading: do not ask the model to overthink every tick. Keep prompt tight, keep compact state factual, and let fallback protect the game loop.
+        </div>
+      </section>
+
+      <section id="deployment">
+        <h2>AgentCore Switch</h2>
+        <p>Use heuristic mode for local tactical iteration. For workshop payloads, start with the official adapter entrypoint.</p>
+        <pre>python -m pip install -e ".[aws,dev]"
+export AFC_AGENT_ENGINE=heuristic
+export AWS_REGION=&lt;workshop-region&gt;
+export AFC_INVOCATION_TIMEOUT_SECONDS=1.0
+afc-agentcore-official</pre>
+        <p>After Bedrock model access is confirmed, switch only the engine/model:</p>
+        <pre>export AFC_AGENT_ENGINE=strands
+export AFC_BEDROCK_MODEL_ID=amazon.nova-micro-v1:0
+export AWS_REGION=&lt;workshop-region&gt;
+export AFC_INVOCATION_TIMEOUT_SECONDS=1.0
+afc-agentcore-official</pre>
+        <p>The internal wrapper <code>python -m agentic_football.agentcore_app</code> is only for local lowercase-command experiments unless the tournament runner explicitly asks for that contract.</p>
+        <div class="danger" style="margin-top: 16px;">
+          Confirm at workshop: official payload shape, command enum spelling, one endpoint per player vs player_id router, allowed Bedrock model IDs, region, and goalkeeper command extensions.
+        </div>
+      </section>
+
+      <section id="sources">
+        <h2>Sources Used</h2>
+        <ul class="source-list">
+          <li><a href="https://agenticfootballcup.com/learnmore/">Agentic Football Cup learn-more page</a>: tech stack, 5v5/tick/game-state/command surface, 500ms target, production AgentCore frame.</li>
+          <li><a href="https://strandsagents.com/blog/inside-agentic-football-cup/">Strands blog: Inside Agentic Football Cup</a>: Strands Agent + BedrockModel + Pydantic structured output, 1s hard timeout, no retries, AgentCore endpoint deployment, observability notes.</li>
+          <li><a href="https://startups.aws.com/events/agentic-football-cup-vietnam-build-ai-agents-that-play-football?register=IN_PERSON">AWS Startups Vietnam event page</a>: event format, schedule, target participants, deploy-to-AWS workshop objective.</li>
+          <li>Local repo: <code>config/team.json</code>, <code>src/agentic_football/prompts.py</code>, <code>src/agentic_football/schema.py</code>, <code>docs/tactical-playbook.md</code>, <code>docs/event-requirements.md</code>.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
