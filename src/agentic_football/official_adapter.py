@@ -105,6 +105,7 @@ def official_state_to_game_state(payload: dict[str, Any], team_id: int = 0, cont
         position = official_position_to_internal(player.get("position", {"x": 0.0, "y": 0.0}))
         velocity = official_velocity_to_internal(player.get("velocity", {}))
         stamina = normalize_stamina(player.get("stamina", 100.0))
+        current_action = player.get("currentAction") if "currentAction" in player else player.get("current_action")
         player_id = internal_player_id(team, index)
         has_ball = owner_index == index and (owner_team is None or owner_team == team)
         players.append(
@@ -119,7 +120,9 @@ def official_state_to_game_state(payload: dict[str, Any], team_id: int = 0, cont
                 "vy": velocity["vy"],
                 "stamina": stamina,
                 "has_ball": has_ball,
-                "current_action": player.get("currentAction") or player.get("current_action"),
+                # The current sample emits numeric action enums; the local model
+                # keeps this metadata textual for prompts and replay rendering.
+                "current_action": str(current_action) if current_action is not None else None,
                 "is_sprinting": player.get("isSprinting") if "isSprinting" in player else player.get("is_sprinting"),
             }
         )

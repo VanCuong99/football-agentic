@@ -103,10 +103,24 @@ agents:
         server_protocol: HTTP
       observability:
         enabled: true
+      lifecycle_configuration:
+        idle_runtime_session_timeout: null
+        max_lifetime: null
     memory:
       mode: NO_MEMORY
     identity:
       credential_providers: []
+      workload: null
+    aws_jwt:
+      enabled: false
+      audiences: []
+      signing_algorithm: ES384
+      issuer_url: null
+      duration_seconds: 300
+    request_header_configuration: null
+    oauth_configuration: null
+    api_key_env_var_name: null
+    api_key_credential_provider_name: null
     is_generated_by_agentcore_create: false
 """
 

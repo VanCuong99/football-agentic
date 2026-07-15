@@ -20,6 +20,7 @@ def official_payload(player_id: int = 3, team_id: int = 0, possession_agent_id: 
             {
                 "teamId": team_id,
                 "myPlayers": [player_id],
+                "engine": "heuristic",
                 "gameState": {
                     "gameTime": 24,
                     "playMode": 1,
@@ -34,7 +35,7 @@ def official_payload(player_id: int = 3, team_id: int = 0, possession_agent_id: 
                         {"agentId": "home_0", "teamCode": "home", "position": {"x": -48, "y": 0}, "velocity": {"x": 0, "y": 0}, "stamina": 100},
                         {"agentId": "home_1", "teamCode": "home", "position": {"x": -24, "y": -10}, "stamina": 91},
                         {"agentId": "home_2", "teamCode": "home", "position": {"x": 0, "y": 0}, "stamina": 84},
-                        {"agentId": "agentId_3", "teamCode": "home", "position": {"x": 18, "y": 0}, "velocity": {"x": 1, "y": 0}, "stamina": 73, "currentAction": "DRIBBLE", "isSprinting": True},
+                        {"agentId": "agentId_3", "teamCode": "home", "position": {"x": 18, "y": 0}, "velocity": {"x": 1, "y": 0}, "stamina": 73, "currentAction": 5, "isSprinting": True},
                         {"agentId": "home_4", "teamCode": "home", "position": {"x": 24, "y": 12}, "stamina": 80},
                         {"agentId": "away_0", "teamCode": "away", "position": {"x": 48, "y": 0}, "stamina": 100},
                         {"agentId": "away_1", "teamCode": "away", "position": {"x": 26, "y": -9}, "stamina": 88},
@@ -123,10 +124,20 @@ def test_official_state_preserves_velocity_and_prompt_metadata() -> None:
     assert state.play_mode == 1
     assert state.ball.vx != 0
     assert player.vx != 0
-    assert player.current_action == "DRIBBLE"
+    assert player.current_action == "5"
     assert player.is_sprinting is True
     assert snapshot["play_mode"] == 1
     assert snapshot["ball_is_free"] is False
+
+
+def test_official_state_accepts_string_and_numeric_current_actions() -> None:
+    prompt = json.loads(official_payload()["prompt"])
+
+    for current_action in ("DRIBBLE", 5, 0):
+        prompt["gameState"]["players"][3]["currentAction"] = current_action
+        state = official_state_to_game_state(prompt["gameState"], team_id=0, controlled_index=3)
+
+        assert find_player(state, "home-fwd1").current_action == str(current_action)
 
 
 def test_agent_command_maps_to_official_command_shape() -> None:
@@ -205,6 +216,7 @@ def test_official_invocation_returns_command_list() -> None:
 
     assert len(commands) == 1
     assert commands[0]["commandType"] in OFFICIAL_COMMAND_TYPES
+    assert commands[0]["commandType"] != "SET_STANCE"
     assert commands[0]["teamId"] == 0
     assert commands[0]["playerId"] == 3
     assert "parameters" in commands[0]
