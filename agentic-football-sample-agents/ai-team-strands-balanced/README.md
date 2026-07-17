@@ -43,6 +43,7 @@ The shared `lib/` provides:
 - `agent_base.py` — agent factory + invoke handler with 3-layer error handling (LLM → fallback → last-resort)
 - `fallback.py` — configurable rule-based fallback per position
 - `parsing.py` — extracts JSON commands from LLM responses
+- `prompts.py` — shared tactical prompt and per-position role briefs
 - `state.py` — summarizes game state into text for the LLM
 - `_bootstrap.py` — resolves `lib/` path for both local dev and deployed environments
 - `test_helpers.py` — mock AgentCore + sample game state for local tests
